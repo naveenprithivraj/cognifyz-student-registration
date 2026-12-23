@@ -90,3 +90,16 @@ The primary learning objectives include understanding Express.js routing, handli
 Naveen Prithivraj J
 
 GitHub: https://github.com/naveenprithivraj
+
+## Current Limitations
+
+- Student registration data is stored temporarily in server-side memory.
+- Only the latest registration is retained.
+- Registration data is lost when the server restarts.
+- Database integration is not included in this version.
+
+## Future Improvements
+
+- Integrate MongoDB or MySQL for persistent data storage.
+- Support multiple student registrations.
+- Implement student record management (CRUD operations).
