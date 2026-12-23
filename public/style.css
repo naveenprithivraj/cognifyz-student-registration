@@ -42,3 +42,11 @@ button {
     border: none;
     cursor: pointer;
 }
+
+.error-message {
+    color: #dc2626;
+    background: #fee2e2;
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 14px;
+}

@@ -4,6 +4,7 @@ const express = require("express");
 const app = express();
 //define port number
 const PORT = 3000;
+let latestRegistration = null;
 
 // Configure EJS as the template engine
 app.set("view engine", "ejs");
@@ -17,6 +18,14 @@ app.get("/", (req, res) => {
     res.render("index");
 });
 
+app.get("/success", (req, res) => {
+    if (!latestRegistration) {
+        return res.redirect("/");
+    }
+
+    res.render("success", latestRegistration);
+});
+
 // Start server
 app.listen(PORT, () => {
     console.log(`Server running at http://localhost:${PORT}`);
@@ -24,14 +33,46 @@ app.listen(PORT, () => {
 
 //POST route - Handle form submission
 app.post("/submit", (req, res) => {
-
     const { name, email, course } = req.body;
 
-    res.render("success", {
-        name: name,
-        email: email,
-        course: course
-    });
+    let error = "";
 
+    if (!name || !email || !course) {
+        error = "All fields are required.";
+    } else {
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailPattern.test(email)) {
+            error = "Please enter a valid email address.";
+        }
+    }
+
+    const allowedCourses = [
+        "Full Stack Development",
+        "Web Development"
+    ];
+
+    if (!error && !allowedCourses.includes(course)) {
+        error = "Invalid course selected.";
+    }
+
+    if (error) {
+        return res.status(400).render("index", {
+            error,
+            name,
+            email,
+            course
+        });
+    }
+
+    latestRegistration = {
+    name: name.trim(),
+    email: email.trim(),
+    course
+};
+
+res.redirect("/success");
 });
+
+
 
