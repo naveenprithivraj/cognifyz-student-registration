@@ -1,22 +1,29 @@
 # Student Registration System
 
-A simple student registration web application built using Node.js, Express.js and EJS.
+A simple Student Registration System built using Node.js, Express.js, and EJS. This project demonstrates HTML form handling, server-side validation, and dynamic server-side rendering.
 
 ## Features
 
 - Student registration form
-- Form submission using HTTP POST
-- Server-side rendering using EJS
-- Dynamic registration success page
-- Basic CSS styling
+- Express.js server and routing
+- EJS server-side rendering
+- Server-side input validation
+- Email format validation
+- Course selection validation
+- Error messages displayed on the registration page
+- Preserves user input after validation errors
+- POST-Redirect-GET (PRG) pattern
+- Responsive styling
 
 ## Technologies Used
 
 - HTML5
 - CSS3
+- JavaScript
 - Node.js
 - Express.js
 - EJS
+- Git and GitHub
 
 ## Project Structure
 
@@ -30,26 +37,56 @@ task-1/
 ├── .gitignore
 ├── package.json
 ├── package-lock.json
-├── README.md
-└── server.js
+├── server.js
+└── README.md
 ```
 
 ## Installation and Setup
 
-1. Clone this repository.
-2. Open the project folder in your terminal.
+1. Clone the repository:
+
+```bash
+git clone https://github.com/naveenprithivraj/cognifyz-student-registration.git
+```
+
+2. Navigate to the project directory:
+
+```bash
+cd cognifyz-student-registration
+```
+
 3. Install dependencies:
 
-   `npm install`
+```bash
+npm install
+```
 
-4. Start the server:
+4. Start the application:
 
-   `node server.js`
+```bash
+npm start
+```
+
+For development mode:
+
+```bash
+npm run dev
+```
 
 5. Open your browser and visit:
 
-   `http://localhost:3000`
+```text
+http://localhost:3000
+```
 
 ## Learning Objectives
 
-This project demonstrates basic HTML form handling, Express.js routing, middleware and server-side rendering using EJS.
+This project was developed as part of the Cognifyz Technologies Full Stack Development Internship.
+
+The primary learning objectives include understanding Express.js routing, handling HTTP POST requests, processing form data using middleware, implementing server-side validation, and rendering dynamic HTML pages using EJS.
+
+## Author
+
+Naveen Prithivraj J
+
+GitHub: https://github.com/naveenprithivraj
